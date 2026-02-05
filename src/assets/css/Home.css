@@ -1,112 +1,273 @@
-
+/* =========================
+   Page Background
+========================= */
 
 .container {
-    position: relative;
-    width: 100%;
-    height: calc(100vh);
-    padding: 10px;
-    gap: 10px;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  padding: 10px;
+  gap: 10px;
+
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(27, 62, 136, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 85%,
+      rgba(15, 42, 96, 0.35),
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      #0f1f3a 0%,
+      #142a52 45%,
+      #1b3e88 100%
+    );
 }
 
+/* =========================
+   Title
+========================= */
+
+.title-box {
+  position: relative;
+  height: 5rem;
+  width: 100%;
+}
+
+.title-img {
+  height: 100%;
+  width: 100%;
+}
+
+.title-logo {
+  position: absolute;
+  top: 25%;
+  width: auto;
+  height: 50%;
+}
+
+/* =========================
+   Layout
+========================= */
+
 .top-group {
-    justify-content: space-between;
-    align-items: center;
-    height: 45%;
-    gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  height: 35%;
+  gap: 10px;
 }
 
 .file-box {
-    width: 40%;
-    height: 100%;
-    padding: 5px;
-    gap: 10px;
+  width: 40%;
+  height: 100%;
+  padding: 5px;
+  gap: 10px;
 }
 
 .chart {
-    flex: 1;
-    height: 100%;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
 }
 
 .flex-row-box {
-    display: flex;
+  display: flex;
 }
 
 .flex-col-box {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .file-table {
-    flex: 1;
-    overflow: auto;
+  flex: 1;
+  overflow: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 160, 255, 0.55) rgba(15, 31, 58, 0.25);
 }
 
-/* 顶部新增按钮 */
+.file-table::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.file-table::-webkit-scrollbar-track {
+  background: rgba(15, 31, 58, 0.25);
+  border-radius: 10px;
+}
+
+.file-table::-webkit-scrollbar-thumb {
+  background: rgba(120, 160, 255, 0.45);
+  border-radius: 10px;
+  border: 2px solid rgba(15, 31, 58, 0.25);
+}
+
+.file-table::-webkit-scrollbar-thumb:hover {
+  background: rgba(165, 190, 255, 0.7);
+}
+
+.file-table :deep(.el-scrollbar__wrap) {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 160, 255, 0.55) rgba(15, 31, 58, 0.25);
+}
+
+.file-table :deep(.el-scrollbar__wrap)::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.file-table :deep(.el-scrollbar__wrap)::-webkit-scrollbar-track {
+  background: rgba(15, 31, 58, 0.25);
+  border-radius: 10px;
+}
+
+.file-table :deep(.el-scrollbar__wrap)::-webkit-scrollbar-thumb {
+  background: rgba(120, 160, 255, 0.45);
+  border-radius: 10px;
+  border: 2px solid rgba(15, 31, 58, 0.25);
+}
+
+.file-table :deep(.el-scrollbar__wrap)::-webkit-scrollbar-thumb:hover {
+  background: rgba(165, 190, 255, 0.7);
+}
+
+/* =========================
+   Element Plus Table (File List)
+========================= */
+
+.file-table :deep(.el-table) {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: transparent;
+  --el-table-text-color: #e5ecff;
+  --el-table-header-text-color: #e5ecff;
+  --el-table-border-color: rgba(120, 160, 255, 0.15);
+  --el-table-row-hover-bg-color: rgba(120, 160, 255, 0.08);
+  --el-table-current-row-bg-color: rgba(120, 160, 255, 0.12);
+
+  background: transparent;
+}
+
+.file-table :deep(.el-table__inner-wrapper::before) {
+  background-color: rgba(120, 160, 255, 0.15);
+}
+
+.file-table :deep(.el-table__cell) {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(120, 160, 255, 0.15);
+}
+
+.file-table :deep(.el-table__row:hover > td.el-table__cell) {
+  background-color: rgba(120, 160, 255, 0.08);
+}
+
+.file-table :deep(.el-table__empty-text) {
+  color: rgba(229, 236, 255, 0.7);
+}
+
+/* =========================
+   File Header
+========================= */
+
 .file-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-/* 每一行文件 */
+/* =========================
+   File List
+========================= */
+
 .file-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 4px;
-    border-bottom: 1px solid var(--el-border-color-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px;
+
+  border-bottom: 1px solid rgba(120, 160, 255, 0.15);
+  transition: all 0.2s ease;
 }
 
 .file-item:last-child {
-    border-bottom: none;
+  border-bottom: none;
 }
 
-/* 左侧文件信息 */
+.file-item:hover {
+  background: rgba(120, 160, 255, 0.08);
+  border-radius: 8px;
+}
+
+/* Left */
 .file-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
 }
 
 .file-icon {
-    font-size: 18px;
-    color: var(--el-color-primary);
+  font-size: 18px;
+  color: #78a0ff;
 }
 
 .file-name {
-    max-width: 300px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e5ecff;
 }
 
-/* 右侧按钮 */
+/* Right */
 .file-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 6px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
 }
+
+/* =========================
+   Card – Deep Tech Blue
+========================= */
 
 .card {
   background: linear-gradient(
     135deg,
-    #ffffff 0%,
-    #f5f9ff 40%,
-    #ecf4ff 100%
+    #1a3164 0%,
+    #203e7a 45%,
+    #264f9c 100%
   );
 
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 16px;
 
+  border: 1px solid rgba(120, 160, 255, 0.25);
+
   box-shadow:
-    0 8px 24px rgba(64, 158, 255, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    0 12px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
-  border: 1px solid rgba(64, 158, 255, 0.15);
-
+  color: #e8efff;
   transition: all 0.25s ease;
 }
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   File Card
+========================= */
 
 .file-card {
   display: flex;
@@ -115,42 +276,55 @@
 
   background: linear-gradient(
     135deg,
-    #ffffff 0%,
-    #f0f6ff 50%,
-    #e6f0ff 100%
+    #1a2f5e 0%,
+    #213e7a 50%,
+    #2957b2 100%
   );
 }
 
 .file-card .upload-area {
-  border: 1px dashed rgba(64, 158, 255, 0.4);
+  border: 1.5px dashed rgba(120, 160, 255, 0.6);
+  background: rgba(120, 160, 255, 0.06);
   border-radius: 12px;
   padding: 16px;
 }
 
+/* =========================
+   Chart Card
+========================= */
+
 .chart-card {
   background: linear-gradient(
     135deg,
-    #ffffff 0%,
-    #f7fbff 40%,
-    #eef5ff 100%
+    #1a2f5e 0%,
+    #223f7c 45%,
+    #2c5cc2 100%
   );
 }
 
-.chart-card::before {
-  content: '';
+/* Tech Line */
+.line {
   display: block;
-  height: 3px;
+  height: 4px;
   width: 100%;
+  margin-bottom: 12px;
+
   background: linear-gradient(
     90deg,
-    #409eff,
-    #6fb6ff
+    #78a0ff,
+    #a5beff
   );
-  border-radius: 3px;
-  margin-bottom: 12px;
+
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(120, 160, 255, 0.75);
 }
+
+/* =========================
+   Chart Inner
+========================= */
 
 .chart-inner {
   width: 100%;
-  height: 300px;
+  flex: 1;
+  min-height: 0;
 }
